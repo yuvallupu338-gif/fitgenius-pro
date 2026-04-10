@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FitGenius AI - Pro Edition</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&display=swap');
+        :root{--bg-dark:#050a11;--card-bg:rgba(20,20,25,0.7);--neon:#00ffcc;--neon-glow:rgba(0,255,204,0.4);--gold:#ffcc00;--gold-glow:rgba(255,204,0,0.4);--text-main:#ffffff;--text-muted:#9ca3af;--border:rgba(255,255,255,0.08);--split:#0096ff;--danger:#ef4444;--sport:#ff3366;--success:#22c55e;}
+        *{box-sizing:border-box;margin:0;padding:0;font-family:'Assistant',sans-serif;-webkit-tap-highlight-color:transparent;}
+        body{background:linear-gradient(-45deg,#050a11,#121927,#050a11);background-size:400% 400%;animation:gradientBG 15s ease infinite;color:var(--text-main);min-height:100vh;overflow-x:hidden;}
+        @keyframes gradientBG{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+        .glass-card{background:var(--card-bg);border:1px solid var(--border);border-radius:28px;padding:30px 25px;margin-bottom:25px;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);box-shadow:0 15px 35px rgba(0,0,0,0.5),inset 0 1px 1px rgba(255,255,255,0.05);animation:fadeIn 0.4s ease-out;}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .header-title{background:linear-gradient(135deg,var(--neon),#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:4rem;font-weight:800;text-align:center;margin:25px 0 10px;}
+        input[type="text"],input[type="number"],select,textarea{width:100%;padding:18px;margin-bottom:18px;border-radius:16px;border:1px solid rgba(255,255,255,0.1);background:rgba(0,0,0,0.3);color:white;font-size:16px;transition:0.3s ease;resize:none;}
+        input:focus,select:focus,textarea:focus{outline:none;border-color:var(--neon);box-shadow:0 0 10px var(--neon-glow);}
+        ::placeholder{color:rgba(255,255,255,0.4);}
+        .btn{width:100%;padding:20px;border-radius:18px;border:none;font-weight:800;font-size:1.25rem;cursor:pointer;transition:all 0.3s ease;margin-bottom:15px;display:block;text-align:center;text-decoration:none;}
+        .btn:active{transform:scale(0.96);}
+        .btn-neon{background:linear-gradient(135deg,var(--neon),#3b82f6);color:#000;}
+        .btn-gold{background:linear-gradient(135deg,var(--gold),#ffb703);color:#000;}
+        .btn-outline{background:transparent;border:2px solid var(--neon);color:var(--neon);}
+        .days-grid{display:flex;justify-content:space-between;margin-bottom:25px;direction:rtl;}
+        .day-btn{width:45px;height:45px;border-radius:14px;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-weight:800;cursor:pointer;background:rgba(0,0,0,0.4);color:var(--text-muted);transition:0.2s;}
+        .day-btn.active{border-color:var(--neon);background:var(--neon);color:#000;box-shadow:0 0 15px var(--neon-glow);}
+        .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:25px;}
+        .stat-box{background:rgba(0,0,0,0.3);padding:22px;border-radius:18px;text-align:center;border:1px solid rgba(255,255,255,0.05);}
+        .stat-val{display:block;font-size:32px;font-weight:800;margin-top:5px;}
+        .checklist-item{background:rgba(0,0,0,0.4);padding:15px 20px;border-radius:15px;display:flex;align-items:center;gap:15px;margin-bottom:15px;border:1px solid rgba(255,255,255,0.05);}
+        .checklist-item input[type="checkbox"]{width:25px;height:25px;accent-color:var(--success);margin:0;cursor:pointer;}
+        .meal-box{background:rgba(0,0,0,0.4);padding:20px;border-radius:15px;margin-bottom:20px;border-right:4px solid var(--gold);}
+        .meal-title{font-weight:800;color:var(--gold);font-size:1.3rem;margin-bottom:10px;border-bottom:1px solid rgba(255,204,0,0.2);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+        .meal-time{font-size:0.9rem;color:var(--text-muted);font-weight:600;}
+        .meal-option{margin-bottom:10px;color:#e5e7eb;line-height:1.5;font-size:1.05rem;}
+        .meal-option strong{color:var(--neon);}
+        .health-section{margin:20px 0;border:1px solid rgba(239,68,68,0.3);border-radius:18px;background:rgba(239,68,68,0.05);overflow:hidden;}
+        .health-title{background:rgba(239,68,68,0.15);color:var(--danger);padding:14px;font-weight:800;text-align:center;font-size:1.1rem;border-bottom:1px solid rgba(239,68,68,0.3);}
+        .health-scroll-box{height:140px;overflow-y:auto;padding:15px;font-size:0.9rem;color:#d1d5db;line-height:1.7;text-align:right;}
+        .health-scroll-box li{margin-bottom:8px;margin-right:15px;}
+        .health-checkbox-container{display:flex;align-items:center;gap:12px;padding:15px;background:rgba(0,0,0,0.3);border-top:1px solid rgba(239,68,68,0.3);}
+        .health-checkbox-container input[type="checkbox"]{width:24px;height:24px;cursor:pointer;accent-color:var(--danger);}
+        .progress-container{width:100%;height:10px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;margin-bottom:30px;}
+        .progress-bar{height:100%;background:linear-gradient(90deg,#3b82f6,var(--neon));width:0%;transition:width 0.5s ease;box-shadow:0 0 12px var(--neon);}
+        .target-muscle{color:var(--neon);font-size:1.1rem;font-weight:800;text-transform:uppercase;margin-bottom:10px;display:block;}
+        .exercise-name{font-size:2.6rem;font-weight:800;margin-bottom:10px;line-height:1.1;}
+        .exercise-reps{font-size:1.4rem;color:#d1d5db;margin-bottom:25px;font-weight:600;}
+        .exercise-desc{background:rgba(0,0,0,0.4);padding:20px;border-radius:18px;font-size:1.1rem;color:#e5e7eb;margin-bottom:30px;border-right:4px solid var(--neon);text-align:right;line-height:1.6;}
+        .sets-indicator{display:flex;justify-content:center;gap:14px;margin-bottom:40px;}
+        .set-dot{width:50px;height:50px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;transition:0.3s;background:rgba(0,0,0,0.4);}
+        .set-dot.active{border-color:var(--neon);color:var(--neon);transform:scale(1.15);box-shadow:0 0 15px var(--neon-glow);}
+        .set-dot.done{background:var(--neon);border-color:var(--neon);color:#000;}
+        .timer-mode{background:transparent!important;border:2px solid var(--neon)!important;color:var(--neon)!important;font-size:2.5rem!important;}
+        .hidden{display:none!important;}
+        .container{max-width:600px;margin:0 auto;padding:20px;}
+    </style>
+</head>
+<body>
+    <div id="screen-setup" class="container">
+        <h1 class="header-title">FitGenius AI</h1>
+        <p style="text-align:center;color:var(--text-muted);margin-bottom:25px;">בניית תוכנית מותאמת אישית</p>
+        <div class="glass-card">
+            <input type="text" id="setup-name" placeholder="שם מתאמן (למשל: לופו)">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                <input type="number" id="setup-age" placeholder="גיל">
+                <input type="number" id="setup-weight" placeholder="משקל (ק&quot;ג)">
+            </div>
+            <input type="number" id="setup-height" placeholder="גובה (ס&quot;מ)">
+            <label style="color:var(--neon);font-weight:600;display:block;margin-bottom:8px;">המטרה שלך:</label>
+            <select id="setup-goal" onchange="window.app.toggleCardioSelector()">
+                <option value="mass">מסה ובניית שריר 💪</option>
+                <option value="cut_men">חיטוב גברים ⚡</option>
+                <option value="cut_women">חיטוב נשים ⏳</option>
+                <option value="adults">מבוגרים (בריאות וגמישות) 🧘</option>
+            </select>
+            <div id="cardio-container" class="hidden" style="background:rgba(255,51,102,0.1);padding:15px;border-radius:15px;border:1px solid #ff3366;margin-bottom:18px;">
+                <label style="color:#ff3366;font-weight:800;display:block;margin-bottom:8px;">🔥 יום אירובי חובה (45 דק'):</label>
+                <p style="font-size:0.9rem;color:#ddd;margin-bottom:10px;">בחרת חיטוב! בחר יום שבו תעשה רק אירובי.</p>
+                <select id="setup-cardio-day" style="margin-bottom:0;">
+                    <option value="0">ראשון</option><option value="1">שני</option><option value="2">שלישי</option>
+                    <option value="3">רביעי</option><option value="4">חמישי</option><option value="5">שישי</option><option value="6">שבת</option>
+                </select>
+            </div>
+            <label style="color:var(--neon);font-weight:600;display:block;margin-bottom:8px;">איפה אתה מתאמן?</label>
+            <select id="setup-equip">
+                <option value="gym">חדר כושר מלא</option>
+                <option value="home">בית (אימון ללא ציוד)</option>
+                <option value="park">פארק כושר (מתקני רחוב)</option>
+            </select>
+            <label style="color:var(--neon);font-weight:600;display:block;margin-bottom:8px;">זמן אימון כוח:</label>
+            <select id="setup-duration">
+                <option value="30">30 דקות</option>
+                <option value="45" selected>45 דקות</option>
+                <option value="60">60 דקות</option>
+                <option value="90">90 דקות</option>
+            </select>
+            <label style="color:var(--neon);font-weight:600;display:block;margin-bottom:8px;">ספורט בונוס (בסוף האימון):</label>
+            <select id="setup-sport">
+                <option value="none">ללא ספורט נוסף</option>
+                <option value="soccer">כדורגל ⚽</option>
+                <option value="basketball">כדורסל 🏀</option>
+                <option value="tennis">טניס 🎾</option>
+                <option value="padel">פאדל 🎾</option>
+                <option value="volleyball">כדורעף 🏐</option>
+                <option value="handball">כדוריד 🤾</option>
+                <option value="football">פוטבול 🏈</option>
+                <option value="pingpong">טניס שולחן 🏓</option>
+                <option value="mma">אומנויות לחימה 🥊</option>
+                <option value="boxing">איגרוף 🥊</option>
+                <option value="judo">ג'ודו / ג'יו-ג'יטסו 🥋</option>
+                <option value="swimming">שחייה 🏊</option>
+                <option value="surfing">גלישת גלים 🏄</option>
+                <option value="running">ריצה 🏃</option>
+                <option value="athletics">אתלטיקה 🏃</option>
+                <option value="cycling">אופניים 🚴</option>
+                <option value="crossfit">קרוספיט 🏋️</option>
+                <option value="gymnastics">התעמלות קרקע 🤸</option>
+                <option value="climbing">טיפוס 🧗</option>
+                <option value="jumprope">קפיצה בחבל ➰</option>
+                <option value="rowing">חתירה 🛶</option>
+                <option value="dance">ריקוד / זומבה 💃</option>
+                <option value="skateboarding">סקייטבורד 🛹</option>
+                <option value="frisbee">פריזבי 🥏</option>
+            </select>
+            <label style="color:var(--neon);font-weight:600;display:block;margin-bottom:10px;margin-top:10px;">ימי אימון בשבוע:</label>
+            <div class="days-grid" id="setup-days">
+                <div class="day-btn" onclick="this.classList.toggle('active')" data-day="0">א</div>
+                <div class="day-btn" onclick="this.classList.toggle('active')" data-day="1">ב</div>
+                <div class="day-btn" onclick="this.classList.toggle('active')" data-day="2">ג</div>
+                <div class="day-btn" onclick="this.classList.toggle('active')" data-day="3">ד</div>
+                <div class="day-btn" onclick="this.classList.toggle('active')" data-day="4">ה</div>
+                <div class="day-btn" onclick="this.classList.toggle('active')" data-day="5">ו</div>
+                <div class="day-btn" onclick="this.classList.toggle('active')" data-day="6">ש</div>
+            </div>
+            <div class="health-section">
+                <div class="health-title">⚠️ הצהרת בריאות מחייבת</div>
+                <div class="health-scroll-box">
+                    <strong>אנא קרא/י בעיון לפני אישור:</strong>
+                    <ul style="padding-right:15px;margin-top:8px;">
+                        <li>אני מצהיר/ה בזאת כי מצבי הבריאותי תקין לחלוטין ואני כשיר/ה למאמץ גופני עצים.</li>
+                        <li>איני סובל/ת מבעיות לב, לחץ דם, קשיי נשימה, אסתמה חמורה, סחרחורות כרוניות.</li>
+                        <li>איני סובל/ת מבעיות אורתופדיות, פריצות דיסק, קרעים בגידים/שרירים.</li>
+                        <li>אני יודע/ת להפסיק מיד את האימון במקרה של כאב חזה, קוצר נשימה או כאב חריף.</li>
+                        <li>ידוע לי כי התוכנית נוצרה אוטומטית ומהווה המלצה בלבד.</li>
+                        <li><strong>אני מתאמן/ת על אחריותי הבלעדית בלבד</strong> ומוותר/ת על כל טענה כלפי מפתחי המערכת.</li>
+                    </ul>
+                </div>
+                <div class="health-checkbox-container">
+                    <input type="checkbox" id="setup-health">
+                    <label for="setup-health" style="color:var(--text-main);font-weight:600;">קראתי, הבנתי ואני מאשר/ת את הצהרת הבריאות.</label>
+                </div>
+            </div>
+            <button class="btn btn-neon" onclick="window.app.finishSetup()" style="margin-top:20px;">צור את התוכנית שלי 🚀</button>
+        </div>
+    </div>
+
+    <div id="screen-dash" class="container hidden">
+        <h2 style="font-size:2.5rem;font-weight:800;margin:15px 0 25px;">היי <span id="dash-name" style="color:var(--neon);"></span>!</h2>
+        <div class="stats-grid">
+            <div class="stat-box"><span style="color:var(--text-muted);font-size:0.95rem;">BMI</span><span class="stat-val" id="dash-bmi">--</span></div>
+            <div class="stat-box"><span style="color:var(--text-muted);font-size:0.95rem;">יעד קלורי</span><span class="stat-val" id="dash-cals" style="color:var(--gold);">--</span></div>
+        </div>
+        <div class="glass-card">
+            <h3 style="color:var(--success);margin-bottom:15px;font-size:1.4rem;">צ'קליסט להיום ✅</h3>
+            <div class="checklist-item">
+                <input type="checkbox" id="check-workout" onchange="window.app.saveTracking()">
+                <label for="check-workout" style="font-size:1.2rem;cursor:pointer;">ביצעתי את האימון שלי</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check-diet" onchange="window.app.saveTracking()">
+                <label for="check-diet" style="font-size:1.2rem;cursor:pointer;">עמדתי בתפריט התזונה</label>
+            </div>
+        </div>
+        <div class="glass-card" id="dash-workout-card" style="text-align:center;">
+            <div id="dash-split-badge" style="display:inline-block;padding:7px 14px;border-radius:12px;font-weight:800;margin-bottom:15px;background:rgba(0,255,204,0.15);color:var(--neon);border:1px solid var(--neon);">--</div>
+            <h3 id="dash-workout-title" style="margin-bottom:12px;font-size:1.9rem;">האימון להיום</h3>
+            <p id="dash-workout-msg" style="color:#d1d5db;margin-bottom:30px;line-height:1.6;"></p>
+            <button class="btn btn-neon" id="dash-start-btn">התחל אימון</button>
+        </div>
+        <div class="glass-card" style="text-align:center;" id="nutrition-locked">
+            <h3 style="color:var(--gold);margin-bottom:15px;">תוכנית תזונה VIP</h3>
+            <p style="color:#d1d5db;margin-bottom:20px;">הזן קוד מיוחד כדי לקבל את 3 האפשרויות לתפריט המותאם אישית שלך.</p>
+            <a href="https://wa.me/972509344225?text=היי לופו, אני צריך קוד לתזונה ב-FitGenius AI!" target="_blank" class="btn btn-outline" style="border-color:var(--gold);color:var(--gold);margin-bottom:15px;">💬 שלח הודעה ללופו לקבלת קוד</a>
+            <input type="text" id="vip-code-input" placeholder="הכנס קוד סודי..." style="text-align:center;font-size:1.2rem;letter-spacing:2px;">
+            <button class="btn btn-gold" onclick="window.app.unlockNutrition()">פתיחת תוכנית התזונה 🔓</button>
+        </div>
+        <div class="glass-card hidden" id="nutrition-unlocked">
+            <h3 style="color:var(--gold);margin-bottom:15px;font-size:1.8rem;">התזונה שלך 🥗</h3>
+            <label style="color:var(--text-main);font-weight:600;display:block;margin-bottom:8px;">אלרגיות / מאכלים שנואים:</label>
+            <textarea id="nutrition-allergies" rows="2" placeholder="למשל: דגים, ביצים, גלוטן..."></textarea>
+            <button class="btn btn-outline" style="border-color:var(--gold);color:var(--gold);" onclick="window.app.generateDiet()">בנה לי 3 תפריטים למטרה שלי</button>
+            <div id="diet-plan" class="hidden" style="margin-top:20px;">
+                <p style="color:var(--text-muted);font-size:0.9rem;text-align:center;margin-bottom:15px;">מטרה: <strong id="diet-goal-text" style="color:var(--neon);"></strong><br>נקי מ: <strong id="diet-excluded" style="color:var(--danger);"></strong></p>
+                <div id="meals-container"></div>
+            </div>
+        </div>
+        <button class="btn btn-outline" style="border-color:#333;color:#777;" onclick="window.app.resetData()">איפוס נתונים</button>
+    </div>
+
+    <div id="screen-player" class="container hidden">
+        <div style="display:flex;justify-content:space-between;margin-bottom:18px;">
+            <h3 style="font-size:1.6rem;">מצב אימון</h3>
+            <span id="player-progress-text" style="color:var(--neon);font-weight:800;font-size:1.3rem;">1/X</span>
+        </div>
+        <div class="progress-container"><div class="progress-bar" id="player-progress-bar"></div></div>
+        <div class="glass-card" id="player-active-card" style="text-align:center;padding:45px 25px;">
+            <span class="target-muscle" id="player-target">--</span>
+            <h2 class="exercise-name" id="player-name">--</h2>
+            <div class="exercise-reps" id="player-reps">--</div>
+            <div id="player-desc" class="exercise-desc">--</div>
+            <div class="sets-indicator" id="player-sets-container"></div>
+            <button class="btn btn-neon" id="player-main-btn" onclick="window.player.handleAction()" style="padding:24px;font-size:1.4rem;">סיימתי סט! 🏋️</button>
+            <button class="btn btn-outline" id="player-skip-btn" onclick="window.player.skipRest()" style="display:none;margin-top:18px;">דלג על המנוחה</button>
+        </div>
+        <div class="glass-card hidden" id="player-finish-card" style="text-align:center;padding:60px 25px;">
+            <div style="font-size:6rem;margin-bottom:25px;">🏆</div>
+            <h1 style="margin-bottom:15px;font-size:2.8rem;color:var(--gold);">כל הכבוד!</h1>
+            <button class="btn btn-neon" onclick="window.app.nav('screen-player','screen-dash')">חזור ללוח הבקרה</button>
+        </div>
+    </div>
+
+<script>
+    var sportDB={
+        soccer:{name:"חיזוק: כדורגל",target:"זריזות",desc:"ספרינטים 15 שניות ושינויי כיוון.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        basketball:{name:"חיזוק: כדורסל",target:"ניתור",desc:"קפיצות סקוואט מתפרצות.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        tennis:{name:"חיזוק: טניס",target:"עבודת רגליים",desc:"צעדי רדיפה לצדדים.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        padel:{name:"חיזוק: פאדל",target:"תגובה",desc:"יציאות מהירות קדימה ואחורה.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        volleyball:{name:"חיזוק: כדורעף",target:"פלאיומטרי",desc:"קפיצות חסימה.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        handball:{name:"חיזוק: כדוריד",target:"כוח פלג עליון",desc:"שכיבות מתפרצות.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        football:{name:"חיזוק: פוטבול",target:"כוח פריצה",desc:"זינוקים ממצב כריעה.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        pingpong:{name:"חיזוק: טניס שולחן",target:"זריזות",desc:"צעדים מהירים בעמידה נמוכה.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        mma:{name:"חיזוק: לחימה",target:"סיבולת",desc:"בוקס צל בשילוב Sprawl.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        boxing:{name:"חיזוק: איגרוף",target:"קרדיו",desc:"קומבינציות בוקס צל מהירות.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        judo:{name:"חיזוק: ג'ודו",target:"ליבה ואחיזה",desc:"גשר ותרגילי שריון.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        swimming:{name:"חיזוק: שחייה",target:"כתפיים",desc:"פלאנק דינמי.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        surfing:{name:"חיזוק: גלישה",target:"שיווי משקל",desc:"Pop-Up לעמידת גלישה.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        running:{name:"חיזוק: ריצה",target:"יעילות",desc:"A-Skips ומכרעים.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        athletics:{name:"חיזוק: אתלטיקה",target:"טכניקה",desc:"ברכיים גבוהות ועקבים לישבן.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        cycling:{name:"חיזוק: אופניים",target:"רגליים",desc:"Wall Sit דקה.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        crossfit:{name:"חיזוק: קרוספיט",target:"לב-ריאה",desc:"ברפיז בקצב גבוה.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        gymnastics:{name:"חיזוק: התעמלות",target:"שליטה",desc:"עמידת ידיים על קיר.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        climbing:{name:"חיזוק: טיפוס",target:"אחיזה",desc:"Dead Hang.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        jumprope:{name:"חיזוק: חבל",target:"קואורדינציה",desc:"קפיצות ברצף.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        rowing:{name:"חיזוק: חתירה",target:"גב ורגליים",desc:"חתירה עם גומייה.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        dance:{name:"חיזוק: ריקוד",target:"גמישות",desc:"קפיצות קצביות.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        skateboarding:{name:"חיזוק: סקייטבורד",target:"שיווי משקל",desc:"Pistol Squat חלקי.",sets:1,reps:"10 דקות",rest:30,isSport:true},
+        frisbee:{name:"חיזוק: פריזבי",target:"שינוי כיוון",desc:"ריצות זיג-זג.",sets:1,reps:"10 דקות",rest:30,isSport:true}
+    };
+    var workoutDB={
+        gym:{
+            full:[{name:"סקוואט חופשי",target:"רגליים",sets:3,reps:"10 חזרות",rest:90,desc:"רד עמוק דרך העקבים."},{name:"לחיצת חזה במוט",target:"חזה",sets:3,reps:"8-10 חזרות",rest:60,desc:"הורד מוט לחזה ודחוק."},{name:"פולי עליון",target:"גב",sets:3,reps:"10-12 חזרות",rest:60,desc:"משוך לחזה עליון."},{name:"לחיצת כתפיים",target:"כתפיים",sets:3,reps:"10 חזרות",rest:60,desc:"דחק מעל הראש."},{name:"פלאנק",target:"בטן",sets:3,reps:"60 שניות",rest:45,desc:"מנח סטטי על האמות."}],
+            upper:[{name:"לחיצת חזה במוט",target:"חזה",sets:4,reps:"8 חזרות",rest:60,desc:"דחיקה בשליטה."},{name:"חתירה במוט",target:"גב",sets:4,reps:"10 חזרות",rest:60,desc:"הטיית גו, משיכה לבטן."},{name:"פרפר בכבלים",target:"חזה",sets:3,reps:"12 חזרות",rest:45,desc:"תנועת חיבוק."},{name:"לחיצת כתפיים",target:"כתפיים",sets:3,reps:"10 חזרות",rest:60,desc:"מעל הראש."},{name:"כפיפת מרפקים",target:"יד קדמית",sets:3,reps:"12 חזרות",rest:45,desc:"בייספס."},{name:"פשיטת מרפקים",target:"יד אחורית",sets:3,reps:"12 חזרות",rest:45,desc:"מרפקים צמודים."}],
+            lower:[{name:"סקוואט חופשי",target:"רגליים",sets:4,reps:"8 חזרות",rest:90,desc:"ירידה מלאה."},{name:"לחיצת רגליים",target:"רגליים",sets:3,reps:"12 חזרות",rest:60,desc:"ללא נעילת ברכיים."},{name:"כפיפת ברכיים",target:"המסטרינג",sets:3,reps:"12 חזרות",rest:60,desc:"כיווץ חזק."},{name:"לאנג'ים הליכה",target:"רגליים",sets:3,reps:"20 צעדים",rest:60,desc:"צעדים גדולים."},{name:"תאומים",target:"שוקיים",sets:4,reps:"15 חזרות",rest:45,desc:"עלייה מלאה."}]
+        },
+        home:{
+            full:[{name:"סקוואט קפיצה",target:"רגליים",sets:3,reps:"15 חזרות",rest:60,desc:"קפיצה מתפרצת."},{name:"שכיבות סמיכה",target:"חזה",sets:3,reps:"מקסימום",rest:60,desc:"ירידה מלאה."},{name:"חתירה עם מגבת",target:"גב",sets:3,reps:"15 חזרות",rest:60,desc:"מתיחת מגבת."},{name:"מקבילים על ספה",target:"יד אחורית",sets:3,reps:"15 חזרות",rest:45,desc:"ירידה עמוקה."},{name:"כפיפות בטן",target:"ליבה",sets:3,reps:"20 חזרות",rest:45,desc:"עלייה חלקית."}],
+            upper:[{name:"שכיבות סמיכה רחבות",target:"חזה",sets:4,reps:"מקסימום",rest:60,desc:"אחיזה רחבה."},{name:"שכיבות יהלום",target:"יד אחורית",sets:3,reps:"10-12 חזרות",rest:60,desc:"ידיים יוצרות יהלום."},{name:"חתירה מגבת",target:"גב",sets:4,reps:"15 חזרות",rest:60,desc:"התנגדות חזקה."},{name:"הנפות ידיים בקבוקים",target:"כתפיים",sets:3,reps:"15 חזרות",rest:45,desc:"2 בקבוקי מים."},{name:"מקבילים ספה",target:"יד אחורית",sets:3,reps:"מקסימום",rest:45,desc:"ירידה איטית."}],
+            lower:[{name:"סקוואט איטי",target:"רגליים",sets:4,reps:"15 חזרות",rest:60,desc:"3 שניות ירידה."},{name:"לאנג'ים לאחור",target:"רגליים",sets:4,reps:"12 לכל רגל",rest:60,desc:"חזה זקוף."},{name:"גשר",target:"ישבן",sets:3,reps:"15 חזרות",rest:45,desc:"כיווץ חזק."},{name:"סקוואט קפיצה",target:"כוח מתפרץ",sets:3,reps:"15 חזרות",rest:60,desc:"קפיצה גבוהה."},{name:"עמידה רגל אחת",target:"שיווי משקל",sets:2,reps:"45 שניות",rest:30,desc:"עצימת עיניים."}]
+        },
+        park:{
+            full:[{name:"עליות מתח",target:"גב",sets:3,reps:"מקסימום",rest:60,desc:"חזה למוט."},{name:"סקוואט קפיצה",target:"רגליים",sets:3,reps:"20 חזרות",rest:60,desc:"קפיצות בפארק."},{name:"מקבילים",target:"חזה ויד אחורית",sets:3,reps:"10-15",rest:60,desc:"ירידה עמוקה."},{name:"שכיבות בשיפוע",target:"חזה",sets:3,reps:"15",rest:45,desc:"ידיים על ספסל."},{name:"הרמות רגליים בתלייה",target:"בטן",sets:3,reps:"12",rest:45,desc:"תלייה + הרמת רגליים."}],
+            upper:[{name:"עליות מתח רחב",target:"גב",sets:4,reps:"מקסימום",rest:90,desc:"שכמות."},{name:"עליות מתח הפוך",target:"יד קדמית",sets:3,reps:"מקסימום",rest:60,desc:"ברוחב כתפיים."},{name:"מקבילים מתקן",target:"חזה/יד אחורית",sets:4,reps:"12 חזרות",rest:60,desc:"הטיית גוף."},{name:"שכיבות רגליים על ספסל",target:"חזה עליון",sets:3,reps:"15 חזרות",rest:60,desc:"משקל קדימה."},{name:"שכיבות סמיכה",target:"חזה",sets:3,reps:"מקסימום",rest:45,desc:"עד כשל."}],
+            lower:[{name:"סקוואט בולגרי",target:"רגליים",sets:3,reps:"12 לכל רגל",rest:60,desc:"רגל על ספסל."},{name:"קפיצות קופסה",target:"כוח מתפרץ",sets:4,reps:"10 קפיצות",rest:60,desc:"קפוץ לספסל."},{name:"לאנג' הליכה",target:"רגליים",sets:3,reps:"24 צעדים",rest:60,desc:"הליכה עם כריעה."},{name:"ספרינט בעלייה",target:"רגליים",sets:4,reps:"15 שניות",rest:90,desc:"ריצה מהירה."},{name:"תאומים על מדרגה",target:"שוקיים",sets:3,reps:"20 חזרות",rest:45,desc:"קצה מדרגה."}]
+        },
+        adults:{
+            full:[{name:"קימה מכיסא",target:"רגליים",sets:3,reps:"12",rest:60,desc:"ללא עזרת ידיים."},{name:"שכיבות על קיר",target:"חזה",sets:3,reps:"15",rest:60,desc:"ידיים בקו הכתפיים."},{name:"משיכת גומייה",target:"גב",sets:3,reps:"15",rest:60,desc:"משיכה לבטן."},{name:"פלאנק קל",target:"בטן",sets:3,reps:"30 שניות",rest:60,desc:"על שולחן יציב."}],
+            upper:[{name:"שכיבות קיר",target:"חזה",sets:4,reps:"15",rest:60,desc:"דחיפה מבוקרת."},{name:"משיכת גומייה",target:"גב",sets:4,reps:"15",rest:60,desc:"גב זקוף."},{name:"הרחקת ידיים",target:"כתפיים",sets:3,reps:"15",rest:45,desc:"משקל קל."},{name:"כפיפת מרפקים",target:"ידיים",sets:3,reps:"15",rest:45,desc:"גומייה."}],
+            lower:[{name:"קימה מכיסא",target:"רגליים",sets:4,reps:"12",rest:60,desc:"שליטה מלאה."},{name:"הרחקת רגל הצידה",target:"ירך",sets:3,reps:"12 לכל רגל",rest:45,desc:"אחוז בקיר."},{name:"עליות עקבים",target:"שוקיים",sets:3,reps:"15",rest:45,desc:"אחוז בכיסא."},{name:"מכרע קל",target:"רגליים",sets:3,reps:"10 לכל רגל",rest:60,desc:"חצי תנועה."}]
+        }
+    };
+
+    var app={
+        userData:{},plan:[],
+
+        init:function(){
+            var saved=localStorage.getItem('fitgenius_data');
+            if(!saved){var old=localStorage.getItem('fitgenius_data');if(old){localStorage.setItem('fitgenius_data',old);localStorage.removeItem('fitgenius_data');saved=old;}}
+            if(saved){this.userData=JSON.parse(saved);this.loadDashboard();}
+            else{this.nav('screen-dash','screen-setup');this.toggleCardioSelector();}
+        },
+        nav:function(f,t){if(document.getElementById(f))document.getElementById(f).classList.add('hidden');if(document.getElementById(t))document.getElementById(t).classList.remove('hidden');window.scrollTo(0,0);},
+        toggleCardioSelector:function(){var goal=document.getElementById('setup-goal').value;var cc=document.getElementById('cardio-container');if(goal==='cut_men'||goal==='cut_women')cc.classList.remove('hidden');else cc.classList.add('hidden');},
+        finishSetup:function(){
+            var name=document.getElementById('setup-name').value;
+            var age=parseFloat(document.getElementById('setup-age').value);
+            var weight=parseFloat(document.getElementById('setup-weight').value);
+            var height=parseFloat(document.getElementById('setup-height').value);
+            var goal=document.getElementById('setup-goal').value;
+            var equip=document.getElementById('setup-equip').value;
+            var duration=document.getElementById('setup-duration').value;
+            var sport=document.getElementById('setup-sport').value;
+            if(!name||!age||!weight||!height)return alert("אנא מלא את כל השדות האישיים.");
+            if(!document.getElementById('setup-health').checked)return alert("חובה לאשר הצהרת בריאות.");
+            var activeDays=Array.from(document.querySelectorAll('.day-btn.active')).map(function(b){return parseInt(b.getAttribute('data-day'));});
+            if(activeDays.length===0)return alert("בחר לפחות יום אימון אחד בשבוע.");
+            var cardioDay=-1;
+            if(goal.includes('cut')){cardioDay=parseInt(document.getElementById('setup-cardio-day').value);if(!activeDays.includes(cardioDay))activeDays.push(cardioDay);}
+            activeDays.sort(function(a,b){return a-b;});
+            var splitMap={};
+            var strengthDays=activeDays.filter(function(d){return d!==cardioDay;});
+            if(strengthDays.length>0){
+                var cats=['full'];var rem=strengthDays.length-1;
+                var upper=Math.ceil(rem/2);var lower=Math.floor(rem/2);
+                for(var i=0;i<Math.max(upper,lower);i++){if(i<upper)cats.push('upper');if(i<lower)cats.push('lower');}
+                strengthDays.forEach(function(day,idx){splitMap[day]=cats[idx]||'full';});
+            }
+            if(cardioDay!==-1)splitMap[cardioDay]='cardio';
+            var bmi=(weight/Math.pow(height/100,2)).toFixed(1);
+            var bmr=(10*weight)+(6.25*height)-(5*age)+(goal.includes('women')?-161:5);
+            var targetCals=Math.round(bmr*1.2);
+            if(goal==='mass')targetCals+=300;
+            else if(goal.includes('cut'))targetCals-=300;
+            var prev=this.userData;
+            this.userData={name:name,age:age,weight:weight,height:height,goal:goal,equip:equip,duration:duration,cardioDay:cardioDay,sport:sport,days:activeDays,splitMap:splitMap,bmi:bmi,targetCals:targetCals,nutritionUnlocked:prev.nutritionUnlocked||false,allergies:prev.allergies||'',trackingDate:'',trackWorkout:false,trackDiet:false};
+            localStorage.setItem('fitgenius_data',JSON.stringify(this.userData));
+            this.loadDashboard();
+        },
+        loadDashboard:function(){
+            this.nav('screen-setup','screen-dash');
+            document.getElementById('dash-name').innerText=this.userData.name;
+            document.getElementById('dash-bmi').innerText=this.userData.bmi;
+            document.getElementById('dash-cals').innerText=this.userData.targetCals;
+            var todayStr=new Date().toDateString();
+            if(this.userData.trackingDate!==todayStr){this.userData.trackingDate=todayStr;this.userData.trackWorkout=false;this.userData.trackDiet=false;localStorage.setItem('fitgenius_data',JSON.stringify(this.userData));}
+            document.getElementById('check-workout').checked=this.userData.trackWorkout;
+            document.getElementById('check-diet').checked=this.userData.trackDiet;
+            this.buildPlan();
+            if(this.userData.nutritionUnlocked){this.nav('nutrition-locked','nutrition-unlocked');document.getElementById('nutrition-allergies').value=this.userData.allergies||'';this.generateDiet();}
+            else{this.nav('nutrition-unlocked','nutrition-locked');}
+        },
+        saveTracking:function(){this.userData.trackWorkout=document.getElementById('check-workout').checked;this.userData.trackDiet=document.getElementById('check-diet').checked;localStorage.setItem('fitgenius_data',JSON.stringify(this.userData));},
+        buildPlan:function(){
+            var today=new Date().getDay();var btn=document.getElementById('dash-start-btn');var badge=document.getElementById('dash-split-badge');
+            if(!this.userData.days.includes(today)){badge.innerText='מנוחה';badge.style.color='#9ca3af';badge.style.borderColor='#9ca3af';document.getElementById('dash-workout-msg').innerText='היום יום מנוחה. תן לשרירים להתאושש!';btn.style.display='none';this.plan=[];return;}
+            btn.style.display='block';
+            var split=this.userData.splitMap[today]||'full';
+            if(split==='cardio'){badge.innerText="אירובי 45 דק' 🏃";badge.style.color='#ff3366';badge.style.borderColor='#ff3366';document.getElementById('dash-workout-msg').innerText='היום יום שריפת שומנים! 45 דקות ריצה, הליכה מהירה, אופניים או שחייה.';this.plan=[{name:"אירובי חופשי (45 דק')",target:"סיבולת לב-ריאה",sets:1,reps:"45 דקות",rest:0,desc:"שמור על דופק בינוני-גבוה לאורך כל הזמן."}];return;}
+            var splitNames={full:"פול באדי (גוף מלא)",upper:"פלג גוף עליון",lower:"פלג גוף תחתון"};
+            badge.innerText=splitNames[split]||'אימון כוח';badge.style.color='#00ffcc';badge.style.borderColor='#00ffcc';
+            var cat=this.userData.goal==='adults'?'adults':this.userData.equip;
+            var db=workoutDB[cat]||workoutDB.home;
+            var base=(db[split]||db.full||[]).slice();
+            var dur=parseInt(this.userData.duration);var max=dur>=60?6:dur>=45?5:4;
+            this.plan=base.slice(0,max);
+            if(this.userData.sport&&this.userData.sport!=='none'&&sportDB[this.userData.sport])this.plan.push(sportDB[this.userData.sport]);
+            document.getElementById('dash-workout-msg').innerHTML='זמן מוקצב: <strong>'+this.userData.duration+' דקות</strong>.<br>יש לך '+this.plan.length+' תרגילים. תן בראש!';
+        },
+        unlockNutrition:function(){
+            var input=document.getElementById('vip-code-input').value.trim().toUpperCase();
+            try{
+                if(btoa(input)==='TFVQVTIwMjY='){this.userData.nutritionUnlocked=true;localStorage.setItem('fitgenius_data',JSON.stringify(this.userData));this.nav('nutrition-locked','nutrition-unlocked');document.getElementById('nutrition-allergies').value=this.userData.allergies||'';this.generateDiet();}
+                else alert("קוד שגוי. נסה שוב.");
+            }catch(e){alert("שגיאה! ודא שהמקלדת באנגלית.");}
+        },
+        generateDiet:function(){
+            var allergiesInput=document.getElementById('nutrition-allergies').value.trim();
+            this.userData.allergies=allergiesInput;localStorage.setItem('fitgenius_data',JSON.stringify(this.userData));
+            document.getElementById('diet-plan').classList.remove('hidden');
+            document.getElementById('diet-excluded').innerText=allergiesInput||'אין הגבלות';
+            var goal=this.userData.goal;var goalText='';
+            var b1,b2,b3,l1,l2,l3,d1,d2,d3;
+            if(goal==='mass'){goalText='מסה ובניית שריר';b1="4 ביצים, 3 פרוסות לחם מלא, חצי אבוקדו וסלט.";b2="יוגורט חלבון, כוס שיבולת שועל, בננה ו-2 כפות חמאת בוטנים.";b3="קוטג' שלמה, 3 פרוסות לחם מלא וירקות.";l1="עוף (200ג'), 2 כוסות אורז, ברוקולי ו-2 כפות טחינה.";l2="סלמון (200ג'), 2 בטטות, סלט ירקות גדול.";l3="קציצות בקר (200ג'), 2 כוסות פסטה, שעועית ירוקה.";d1="קופסת טונה, 2 ביצים קשות, 2 פרוסות לחם, כף טחינה.";d2="שקשוקה מ-4 ביצים, 3 פרוסות לחם וסלט.";d3="קוטג', חצי אבוקדו, 2 פרוסות לחם.";}
+            else if(goal.includes('cut')){goalText='חיטוב וגירעון קלורי';b1="3 חלבונים וביצה שלמה, פרוסת לחם מלא, סלט גדול.";b2="יוגורט חלבון, תפוח ו-10 שקדים.";b3="חצי קוטג', פרוסת לחם מלא וירקות.";l1="עוף (150ג'), חצי כוס אורז, ברוקולי וכף טחינה.";l2="דג אפוי (150ג'), סלט ירקות גדול, כפית שמן זית.";l3="בקר רזה (150ג'), חצי כוס קינואה, ירקות ירוקים.";d1="קופסת טונה במים, ביצה קשה, סלט ירקות ענק.";d2="חביתה מ-2 ביצים, סלט גדול, 2 כפות גבינה 5%.";d3="רצועות עוף (100ג') בסלט ירקות ענק ללא פחמימה.";}
+            else{goalText='מבוגרים - בריאות ושמירה על משקל';b1="2 ביצים, 2 פרוסות לחם מלא, חצי אבוקדו וסלט.";b2="יוגורט טבעי, חצי כוס שיבולת שועל ופרי עונה.";b3="גבינה 5% או קוטג', 2 פרוסות לחם, ירקות.";l1="עוף או דג (150ג'), כוס אורז, ירקות מאודים.";l2="סלמון (150ג'), בטטה אחת, סלט.";l3="תבשיל עדשים, כוס קינואה, סלט.";d1="טונה, סלט, שמן זית, פרוסת לחם.";d2="שקשוקה מ-2 ביצים, פרוסת לחם.";d3="חצי קוטג', סלט גדול, רבע אבוקדו.";}
+            document.getElementById('diet-goal-text').innerText=goalText;
+            var allergies=allergiesInput?allergiesInput.split(',').map(function(a){return a.trim().toLowerCase();}).filter(function(a){return a!=='';}):[]; 
+            var has=function(w){return allergies.some(function(a){return w.includes(a)||a.includes(w);});};
+            var clean=function(t){var r=t;
+                if(has('ביצים')||has('ביצה')||has('חלבונים'))r=r.replace(/4 ביצים|3 חלבונים וביצה שלמה|2 ביצים|ביצה קשה|2 ביצים קשות|חביתה מ-2 ביצים|שקשוקה מ-4 ביצים|שקשוקה מ-2 ביצים/g,'מנת חלבון צמחי (טופו/עדשים)');
+                if(has('לחם')||has('גלוטן')||has('חיטה')||has('פסטה'))r=r.replace(/3 פרוסות לחם מלא|2 פרוסות לחם מלא|פרוסת לחם מלא|2 פרוסות לחם/g,'פריכיות אורז').replace(/2 כוסות פסטה/g,'קינואה').replace(/שיבולת שועל/g,'כוסמת');
+                if(has('עוף')||has('בשר')||has('בקר')||has('הודו'))r=r.replace(/עוף \(200ג'\)|עוף \(150ג'\)|קציצות בקר \(200ג'\)|בקר רזה \(150ג'\)|רצועות עוף \(100ג'\)|עוף או דג \(150ג'\)/g,'חלבון צמחי (סייטן/טופו)');
+                if(has('דגים')||has('דג')||has('טונה')||has('סלמון'))r=r.replace(/קופסת טונה במים|קופסת טונה|טונה|סלמון \(200ג'\)|סלמון \(150ג'\)|דג אפוי \(150ג'\)/g,'פולי סויה/טופו');
+                if(has('טחינה')||has('שומשום'))r=r.replace(/2 כפות טחינה|כף טחינה/g,'שמן זית');
+                if(has('לקטוז')||has('חלב')||has('יוגורט')||has('קוטג')||has('גבינה'))r=r.replace(/יוגורט חלבון|יוגורט טבעי|קוטג' שלמה|חצי קוטג'|גבינה 5% או קוטג'|2 כפות גבינה 5%/g,'מעדן סויה/טופו');
+                if(has('בוטנים'))r=r.replace(/2 כפות חמאת בוטנים/g,'חמאת שקדים');
+                if(has('שקדים')||has('אגוזים'))r=r.replace(/10 שקדים/g,'גרעיני דלעת');
+                return r;};
+            var mh='<div class="meal-box"><div class="meal-title"><span>ארוחת בוקר</span><span class="meal-time">07:30 - 08:30</span></div>';
+            mh+='<div class="meal-option"><strong>אופציה א:</strong> '+clean(b1)+'</div>';
+            mh+='<div class="meal-option"><strong>אופציה ב:</strong> '+clean(b2)+'</div>';
+            mh+='<div class="meal-option"><strong>אופציה ג:</strong> '+clean(b3)+'</div></div>';
+            mh+='<div class="meal-box"><div class="meal-title"><span>ארוחת צהריים</span><span class="meal-time">13:00 - 15:00</span></div>';
+            mh+='<div class="meal-option"><strong>אופציה א:</strong> '+clean(l1)+'</div>';
+            mh+='<div class="meal-option"><strong>אופציה ב:</strong> '+clean(l2)+'</div>';
+            mh+='<div class="meal-option"><strong>אופציה ג:</strong> '+clean(l3)+'</div></div>';
+            mh+='<div class="meal-box"><div class="meal-title"><span>ארוחת ערב</span><span class="meal-time">19:00 - 20:30</span></div>';
+            mh+='<div class="meal-option"><strong>אופציה א:</strong> '+clean(d1)+'</div>';
+            mh+='<div class="meal-option"><strong>אופציה ב:</strong> '+clean(d2)+'</div>';
+            mh+='<div class="meal-option"><strong>אופציה ג:</strong> '+clean(d3)+'</div></div>';
+            document.getElementById('meals-container').innerHTML=mh;
+        },
+        resetData:function(){if(confirm("לאפס הכל?")){localStorage.removeItem('fitgenius_data');location.reload();}}
+    };
+
+    var player={
+        idx:0,setIdx:0,isResting:false,timer:null,
+        startWorkout:function(){if(!window.app.plan||window.app.plan.length===0)return;this.idx=0;this.setIdx=0;this.isResting=false;document.getElementById('player-active-card').classList.remove('hidden');document.getElementById('player-finish-card').classList.add('hidden');window.app.nav('screen-dash','screen-player');this.render();},
+        render:function(){
+            var ex=window.app.plan[this.idx];
+            document.getElementById('player-name').innerText=ex.name;document.getElementById('player-target').innerText=ex.target;document.getElementById('player-desc').innerText=ex.desc;document.getElementById('player-reps').innerText=ex.reps;
+            document.getElementById('player-progress-bar').style.width=(this.idx/window.app.plan.length*100)+'%';document.getElementById('player-progress-text').innerText=(this.idx+1)+'/'+window.app.plan.length;
+            var c=document.getElementById('player-sets-container');c.innerHTML='';
+            for(var i=0;i<ex.sets;i++){var d=document.createElement('div');d.className='set-dot'+(i<this.setIdx?' done':i===this.setIdx?' active':'');d.innerText=i+1;c.appendChild(d);}
+            this.resetBtn();
+        },
+        handleAction:function(){
+            if(this.isResting)return;
+            var ex=window.app.plan[this.idx];this.setIdx++;
+            if(this.setIdx>=ex.sets){this.idx++;this.setIdx=0;if(this.idx>=window.app.plan.length)return this.finish();this.render();}
+            else if(ex.rest<=0){this.renderDots();}
+            else{this.startRest(ex.rest);this.renderDots();}
+        },
+        renderDots:function(){var ex=window.app.plan[this.idx];var c=document.getElementById('player-sets-container');c.innerHTML='';for(var i=0;i<ex.sets;i++){var d=document.createElement('div');d.className='set-dot'+(i<this.setIdx?' done':i===this.setIdx?' active':'');d.innerText=i+1;c.appendChild(d);}},
+        startRest:function(s){this.isResting=true;var btn=document.getElementById('player-main-btn');btn.classList.add('timer-mode');document.getElementById('player-skip-btn').style.display='inline-block';var t=s;var m=Math.floor(t/60);var sec=t%60;btn.innerText='⏱️ '+m+':'+(sec<10?'0':'')+sec;var self=this;this.timer=setInterval(function(){t--;m=Math.floor(t/60);sec=t%60;btn.innerText='⏱️ '+m+':'+(sec<10?'0':'')+sec;if(t<=0)self.skipRest();},1000);},
+        skipRest:function(){clearInterval(this.timer);this.isResting=false;this.resetBtn();},
+        resetBtn:function(){var btn=document.getElementById('player-main-btn');btn.classList.remove('timer-mode');btn.innerText='סיימתי סט! 🏋️';document.getElementById('player-skip-btn').style.display='none';},
+        finish:function(){
+            document.getElementById('player-progress-bar').style.width='100%';
+            document.getElementById('player-active-card').classList.add('hidden');
+            document.getElementById('player-finish-card').classList.remove('hidden');
+            document.getElementById('check-workout').checked=true;
+            window.app.userData.trackWorkout=true;
+            localStorage.setItem('fitgenius_data',JSON.stringify(window.app.userData));
+        }
+    };
+
+    window.app=app;window.player=player;
+    document.getElementById('dash-start-btn').addEventListener('click',function(){window.player.startWorkout();});
+    window.onload=function(){window.app.init();};
+</script>
+</body>
+</html>
